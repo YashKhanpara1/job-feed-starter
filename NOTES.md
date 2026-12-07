@@ -1,0 +1,10 @@
+- Broke: `min_years` took the LAST number ("0-2 yrs" -> 2), so "0-2 yrs" and "1-3 years" freshers were dropped. Now it takes the lowest.
+- Broke: `normalize_city` looked aliases up case-sensitively ("Bangalore" missed the "bangalore" key). Now it lowercases first.
+- Broke: `dedupe` was case-sensitive and ignored tracking params. Now it compares case-insensitively and strips `?utm_...`.
+- Judgement call: I added the URL to the dedupe key. Company+title+city alone merged different postings (e.g. a Fresher and a 5+ yrs role); with the URL only the 25 true duplicates go (325 -> 300).
+- Added `search(jobs, city, role_contains, fresher_only=True)` (newest first) and a Flask `app.py` serving `GET /jobs?city=&q=` (optional `fresher_only=false`).
+- Added `tests/test_search.py` and an empty `conftest.py` (plain `pytest` could not import `jobfeed` without it). Original tests untouched; all 8 pass.
+- Threw away: the company+title+city-only dedupe (too aggressive), and any frontend (Backend track only).
+- Not changed: the starter's aliases ("Navi Mumbai" -> Mumbai, "Delhi" -> New Delhi); a reviewer may see these as debatable.
+- Data oddity: 17 "Senior ..." posts are in the fresher feed because their experience says Fresher/Internship. I trust the experience field.
+- Not done: I did not deploy it (it runs locally with `python app.py`), and there is no pagination or load testing.
